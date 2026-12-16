@@ -1,13 +1,17 @@
-// Writes the committed manifests. `--check` fails when one is out of date instead.
+// Writes the committed manifests and the tool sheet. `--check` fails when one is out of date instead.
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { ROOT, manifests, toJson } from './manifests.mjs'
+import { toolSheet } from './tool-sheet.mjs'
 
 const check = process.argv.includes('--check')
 const stale = []
+const files = {
+  ...Object.fromEntries(Object.entries(manifests).map(([path, value]) => [path, toJson(value)])),
+  'submissions/tools.md': toolSheet,
+}
 
-for (const [path, value] of Object.entries(manifests)) {
+for (const [path, next] of Object.entries(files)) {
   const file = new URL(path, ROOT)
-  const next = toJson(value)
   if ((await readFile(file, 'utf8').catch(() => null)) === next) continue
   stale.push(path)
   if (check) continue
@@ -16,7 +20,7 @@ for (const [path, value] of Object.entries(manifests)) {
 }
 
 if (check && stale.length) {
-  console.error(`Out of date: ${stale.join(', ')}\nEdit plugin.config.json, then run \`npm run build\`.`)
+  console.error(`Out of date: ${stale.join(', ')}\nRun \`npm run build\`.`)
   process.exit(1)
 }
-console.log(check ? 'Manifests are up to date.' : `Wrote ${stale.length} of ${Object.keys(manifests).length} manifests.`)
+console.log(check ? 'Generated files are up to date.' : `Wrote ${stale.length} of ${Object.keys(files).length} files.`)
