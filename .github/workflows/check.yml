@@ -1,0 +1,22 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Plugin manifests and skills
+        run: npm run check
+      - name: Tools still match the live API
+        run: npm run spec:check
+      - name: Zapier integration
+        working-directory: zapier
+        run: npm ci && npm test && npx --yes zapier-platform-cli@19.4.0 validate --without-style

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "podgagement",
+  "version": "1.0.0",
+  "description": "See how your podcast is doing and what to do next, with your Podgagement reviews, downloads, chart and search rankings, and listener feedback.",
+  "author": {
+    "name": "Podgagement",
+    "url": "https://podgagement.com"
+  },
+  "homepage": "https://podgagement.com",
+  "repository": "https://github.com/theDanielJLewis/podgagement-plugins",
+  "keywords": [
+    "podgagement",
+    "podcast",
+    "podcast reviews",
+    "podcast analytics",
+    "podcast charts",
+    "podcast seo"
+  ],
+  "displayName": "Podgagement",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "How is my podcast doing this month, and what should I do next?",
+    "What are listeners saying in my latest reviews?",
+    "Which charts is my podcast in, and where is it climbing?"
+  ]
+}

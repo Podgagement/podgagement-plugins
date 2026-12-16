@@ -1,0 +1,14 @@
+{
+  "name": "podgagement-plugins",
+  "private": true,
+  "type": "module",
+  "description": "Podgagement plugins for AI apps, and the Zapier integration.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check && node --test scripts/",
+    "package": "node scripts/package.mjs",
+    "spec": "node scripts/update-spec.mjs",
+    "spec:check": "node scripts/update-spec.mjs --check"
+  }
+}

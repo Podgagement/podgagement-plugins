@@ -1,0 +1,16 @@
+{
+  "name": "podgagement",
+  "owner": {
+    "name": "Podgagement"
+  },
+  "metadata": {
+    "description": "Podgagement for AI apps."
+  },
+  "plugins": [
+    {
+      "name": "podgagement",
+      "source": "./plugins/podgagement",
+      "description": "See how your podcast is doing and what to do next, with your Podgagement reviews, downloads, chart and search rankings, and listener feedback."
+    }
+  ]
+}
