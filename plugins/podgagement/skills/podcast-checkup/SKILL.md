@@ -26,8 +26,8 @@ Choose the period from the user's words. Default to the last 30 days.
 2. For one podcast, add only what helps explain the changes:
    - `list_reviews(podcastId, startDate, writtenOnly: true)` for what listeners said.
    - `get_stats_episodes(podcastId)` for how new episodes launched.
-   - `get_rankings_overview(podcastId, range: 30)` for chart moves.
-   - `get_seo_overview(podcastId, range: 30)` for search moves.
+   - `list_ranking_charts(podcastId, compareDaysAgo: 30)` for every chart it's in now and what moved. Don't use `get_rankings_overview` alone to say a show isn't in any charts, because it covers one chart type at a time.
+   - `get_seo_overview(podcastId, range: 30, includeEpisodes: false)` for search moves.
    - `list_messages(podcastId, startDate)` for listener messages.
    - `list_episodes(podcastId, startDate)` to line changes up with releases.
 3. For several podcasts, stay with the dashboard, and look closer only at the ones that need attention or stand out.

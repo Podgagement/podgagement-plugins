@@ -113,7 +113,9 @@ describe('triggers', () => {
     withPodcasts()
     const newer = { ...chart, countryCode: 'ca', highestRank: 5, highestRankDate: '2026-12-03T00:00:00.000Z' }
     const worse = { ...chart, countryCode: 'fr', highestRank: 60 }
-    api().get(`/podcasts/${P}/rankings/charts`).query({ limit: 500 }).reply(...ok({ charts: [chart, worse, newer], page }))
+    const charts = offset => api().get(`/podcasts/${P}/rankings/charts`).query({ currentOnly: 'false', limit: 500, offset })
+    charts(0).reply(...ok({ charts: [chart, worse], page: { nextOffset: 500 } }))
+    charts(500).reply(...ok({ charts: [newer], page: { nextOffset: null } }))
     const results = await run(App.triggers.new_chart_high.operation.perform, bundle({ top: '50' }))
     assert.deepEqual(results.map(({ id }) => id), ['spotify-ca-1-top-5', 'spotify-us-1-top-9'])
     matchesSample(results[0], App.triggers.new_chart_high)

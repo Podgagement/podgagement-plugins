@@ -17,7 +17,7 @@ description: See where a podcast and its episodes appear in Apple Podcasts and S
 
 ## See where the show stands
 
-1. `get_seo_overview(podcastId, range: 30)` gives visibility, average position, each term's rank, and `opportunities`: terms close to the top, terms missing on one platform, and countries with gaps. Add `countryCode` for one country.
+1. `get_seo_overview(podcastId, range: 30, includeEpisodes: false)` gives visibility, average position, each term's rank, and `opportunities`: terms close to the top, terms missing on one platform, and countries with gaps. Add `countryCode` for one country. Leave out `includeEpisodes` only when the user asks how single episodes rank, because the answer is much longer.
 2. `get_search_results_snapshot(podcastId, countryCode)` shows the top 10 for each term and the shows that appear most often.
 3. For one term over time, use `get_search_ranking_history(podcastId, searchTermId, countryCode)`.
 4. For the whole list of results, use `browse_search_results(podcastId, searchTermId, countryCode)`.

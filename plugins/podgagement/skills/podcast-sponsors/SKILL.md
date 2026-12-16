@@ -19,7 +19,9 @@ description: Prepare a podcast's Sponsor kit and media kit, make private links f
 
 `get_sponsor_kit(podcastId)` returns its page on SponsorthePodcast.com, the PDF media kit, every setting, private links, visits, and how many inquiries are new.
 
-Look for what would make a sponsor hesitate: no ad formats or rates, no message, nothing about the audience, no reviews, or no download stats. `get_sponsor_kit_options(podcastId)` shows the stats and rankings it could include, and `list_sponsor_kit_reviews(podcastId)` the reviews.
+Look for what would make a sponsor hesitate: no ad formats or rates, no message, nothing about the audience, no reviews, or no download stats. `get_stats_overview(podcastId)` shows whether download stats are available, and `list_sponsor_kit_reviews(podcastId)` the reviews it could show.
+
+To change which rankings the kit shows, send the user to the Sponsor kit's settings in Podgagement. `get_sponsor_kit_options(podcastId)` lists every choice, which can be thousands of rankings and too long to read here, so don't call it for a general review.
 
 Suggest the two or three changes that matter most. Once approved:
 

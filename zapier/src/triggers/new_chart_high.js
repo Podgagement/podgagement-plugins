@@ -1,6 +1,20 @@
 import { call, isBlank, podcastOf, podcastPath } from '../api.js'
 import { PLATFORMS, countryField, podcastField, podcastOutputs } from '../fields.js'
 
+/** Every chart the podcast has ever been in. Without the old ones, returning to a chart would look like a new record. */
+async function allCharts(z, bundle, query) {
+  const charts = []
+  let offset = 0
+  while (offset !== null) {
+    const result = await call(z, `${podcastPath(bundle)}/rankings/charts`, {
+      query: { ...query, currentOnly: 'false', limit: 500, offset },
+    })
+    charts.push(...result.charts)
+    offset = result.page.nextOffset ?? null
+  }
+  return charts
+}
+
 export default {
   key: 'new_chart_high',
   noun: 'Rank',
@@ -30,10 +44,9 @@ export default {
     ],
     perform: async (z, bundle) => {
       const { platform, country, top } = bundle.inputData
-      const [podcast, { charts }] = await Promise.all([
+      const [podcast, charts] = await Promise.all([
         podcastOf(z, bundle),
-        // Best ranks first, so this has every chart that matters even for shows in hundreds of them.
-        call(z, `${podcastPath(bundle)}/rankings/charts`, { query: { platform, countryCode: country, limit: 500 } }),
+        allCharts(z, bundle, { platform, countryCode: country }),
       ])
       const worst = isBlank(top) ? Infinity : Number(top)
       return charts
@@ -61,7 +74,7 @@ export default {
       country: 'United States',
       country_code: 'US',
       category: 'Business',
-      chart_type: 'Top Shows',
+      chart_type: 'Top podcasts',
       current_rank: 12,
       podcast_title: 'The Example Show',
       podcast_id: '64b7f0c29b1d4a0012ab0001',

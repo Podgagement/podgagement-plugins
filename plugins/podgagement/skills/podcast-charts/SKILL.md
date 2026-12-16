@@ -18,11 +18,11 @@ description: Show where a podcast ranks in Apple Podcasts and Spotify charts by 
 ## Choose the right tool
 
 - "Where do I rank now?" → `list_ranking_charts(podcastId)`. Its `change` compares with yesterday. For a week, add `compareDaysAgo: 7`.
-- "How have I done lately?" → `get_rankings_overview(podcastId, range: 30)`. The range can be 7, 30, or 90 days. It has movers, new entries, drop-offs, and streaks.
+- "How have I done lately?" → `get_rankings_overview(podcastId, range: 30)`. The range can be 7, 30, or 90 days. It has movers, new entries, drop-offs, and streaks, but only for one chart type at a time, and `top` if you don't choose. Run `list_ranking_charts(podcastId)` first to see which types the show is in, then call this for each with `type: "top"`, `type: "hot"` (What's hot), or `type: "nn"` (New & Noteworthy). Never say a show isn't in any charts from this tool alone.
 - "What's my best rank ever?" → `list_ranking_charts(podcastId, currentOnly: false)` and look at `highestRank` and `highestRankDate`.
 - "Show me this chart over time" → `get_ranking_history(podcastId, platform, countryCode, genreId, type)` with the values from `list_ranking_charts`. Add `includeComparisons: true` for saved comparison shows.
 - "Who's around me?" → `get_chart_neighbors(podcastId)`.
-- "What's in the top 10 of a chart?" → `get_chart(platform, countryCode, genreId, limit: 10)`. Get valid countries and genres from `list_chart_options(platform)`.
+- "What's in the top 10 of a chart?" → `get_chart(platform, countryCode, genreId, limit: 10)`. Get valid countries and genres from `list_chart_options(platform)`. It opens the Top podcasts and New & Noteworthy charts, but not What's hot (`hot`), which `list_ranking_charts` can include. If the user asks for a What's hot chart, say so and offer Top podcasts instead.
 
 To follow a competitor, find it with `search_comparison_podcasts(podcastId, query)`, then, once the user agrees, `add_comparison_podcast(podcastId, applePodcastId)`.
 

@@ -4,6 +4,7 @@ export const PLATFORMS = {
   lovethepodcast: 'LovethePodcast.com',
   goodpods: 'Goodpods',
   podchaser: 'Podchaser',
+  castbox: 'Castbox',
   stitcher: 'Stitcher',
   podpage: 'Podpage',
 }
@@ -34,8 +35,8 @@ export const reviewPlatformField = {
   key: 'platform',
   label: 'Platform',
   type: 'string',
-  // Spotify has only star totals, and Stitcher has closed.
-  choices: Object.fromEntries(Object.entries(PLATFORMS).filter(([key]) => !['spotify', 'stitcher'].includes(key))),
+  // Spotify has only star totals, Stitcher has closed, and the API can't filter by Castbox.
+  choices: Object.fromEntries(Object.entries(PLATFORMS).filter(([key]) => !['spotify', 'stitcher', 'castbox'].includes(key))),
   helpText: 'Leave blank for every platform.',
 }
 
