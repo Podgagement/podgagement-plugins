@@ -6,7 +6,7 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --check && node --test scripts/",
+    "check": "node scripts/build.mjs --check && node --test 'scripts/*.test.mjs'",
     "package": "node scripts/package.mjs",
     "spec": "node scripts/update-spec.mjs",
     "spec:check": "node scripts/update-spec.mjs --check"

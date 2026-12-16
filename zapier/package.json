@@ -10,7 +10,7 @@
     "npm": ">=10"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test 'test/*.test.js'",
     "validate": "zapier-platform validate"
   },
   "dependencies": {

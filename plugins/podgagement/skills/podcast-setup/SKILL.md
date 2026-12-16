@@ -26,7 +26,7 @@ If an expected podcast is missing, it may not have been shared with this app whe
 
 ## 3. Add a podcast
 
-Only if the user wants to. This needs a connection that covers all their podcasts and can make changes. Otherwise, send them to https://app.podgagement.com to add it there.
+Only if the user wants to. This needs a connection that covers all their podcasts and can make changes. Otherwise, they can add it at https://app.podgagement.com.
 
 1. Find it with `search_apple_podcasts(query)`. Show the title and artist of the best matches, and skip any that are `alreadyAdded`.
 2. Confirm the exact show. Each one counts toward the number of podcasts in their plan.
