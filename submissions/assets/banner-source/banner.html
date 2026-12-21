@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{font-family:'Noto Sans',sans-serif;color:#e8f0f7;position:relative;
+ background:radial-gradient(ellipse 900px 700px at 0% 100%,#243649 0%,transparent 60%),linear-gradient(115deg,#1b2a3a 0%,#132231 55%,#0f1c28 100%)}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.06)}
+.left{position:absolute;left:80px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;gap:40px}
+.left img{width:470px;margin-left:-14px}
+h1{font-size:46px;line-height:1.22;font-weight:600;letter-spacing:-.4px}
+h1 b{color:#F5C02E;font-weight:700}
+p.sub{font-size:23px;line-height:1.45;color:#a9bccb;margin-top:-18px}
+.right{position:absolute;left:690px;top:0;bottom:0;width:520px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.ask{align-self:flex-end;background:#2c4459;border:1px solid #3d5a72;color:#eef4f9;font-size:22px;padding:16px 22px;border-radius:22px 22px 6px 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card{background:#fff;color:#1b2a3a;border-radius:18px;padding:26px 30px 24px;box-shadow:0 18px 50px rgba(0,0,0,.4);transform:rotate(-1.2deg)}
+.card h2{font-size:25px;font-weight:700;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:14px;font-size:20px;padding:9px 0;border-top:1px solid #e7edf2}
+.row:first-of-type{border-top:0}
+.ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:700;flex:none}
+.up{background:#e3f5ea;color:#1c8a4a}.st{background:#fff4d6;color:#d99a00}.ch{background:#ffe7db;color:#F2490C}
+.row em{font-style:normal;color:#64788a;margin-left:auto;font-size:17px}
+.pill{position:absolute;right:58px;bottom:92px;background:#F2490C;color:#fff;font-weight:700;font-size:20px;padding:13px 24px;border-radius:999px;box-shadow:0 12px 30px rgba(242,73,12,.35);transform:rotate(-2deg)}
+</style></head><body>
+<div class="ring" style="width:760px;height:760px;left:780px;top:-60px"></div>
+<div class="ring" style="width:520px;height:520px;left:900px;top:60px"></div>
+<div class="left">
+ <img src="wordmark.svg" alt="Podgagement">
+ <h1>Ask your AI app <b>how your podcast is doing</b>, and what to do next.</h1>
+ <p class="sub">Reviews, rankings, downloads, and listener messages from your Podgagement account.</p>
+</div>
+<div class="right">
+ <div class="ask">How is my podcast doing this month?</div>
+ <div class="card">
+  <h2>A strong month. Here's what moved.</h2>
+  <div class="row"><span class="ic up">↑</span>Downloads up 12%<em>vs. last month</em></div>
+  <div class="row"><span class="ic st">★</span>23 new ratings, 4.8 average<em>Apple Podcasts</em></div>
+  <div class="row"><span class="ic ch">#</span>Number 3 in Technology<em>Canada</em></div>
+ </div>
+</div>
+<div class="pill">Next: share your chart win with listeners</div>
+</body></html>

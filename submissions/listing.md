@@ -82,7 +82,7 @@ The icon has its own dark background, so the same file works in light and dark t
 | --- | --- |
 | [`icon-1024.png`](assets/icon-1024.png) | 1024×1024 square. Upload it to Claude, Google, and Muse. |
 | [`icon-round-1024.png`](assets/icon-round-1024.png) | 1024×1024, round, with a clear background. Upload it to Zapier. |
-| [`banner.png`](assets/banner.png) | 1280×640. The Hermes catalog card, and GitHub's preview image (the repo's **Settings > Social preview**). |
+| [`banner.png`](assets/banner.png) | 1280×640. The Hermes catalog card, and GitHub's preview image (the repo's **Settings > Social preview**). To change it, edit [`banner-source/banner.html`](assets/banner-source/banner.html) and take a 1280×640 screenshot of it in Chrome. Its numbers are examples, not real data. |
 | [`icon.png`](../plugins/podgagement/assets/icon.png) | 512×512 square, inside the plugin. ChatGPT, Codex, and Grok Build read it from there. |
 | [`icon-round.png`](../plugins/podgagement/assets/icon-round.png) | 512×512 round, inside the plugin. Antigravity reads it from there. |
 
