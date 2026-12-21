@@ -9,6 +9,7 @@
   },
   "homepage": "https://podgagement.com",
   "repository": "https://github.com/theDanielJLewis/podgagement-plugins",
+  "license": "Proprietary",
   "keywords": [
     "podgagement",
     "podcast",
@@ -41,8 +42,7 @@
         "brandColor": "#F2490C",
         "brandColorDark": "#F9631F",
         "composerIcon": "./assets/icon.png",
-        "composerIconDark": "./assets/icon-dark.png",
-        "logo": "./assets/logo.png"
+        "logo": "./assets/icon.png"
       },
       "onboardingSkill": "./skills/podcast-setup/SKILL.md"
     }

@@ -76,14 +76,17 @@ For everyone else:
 
 ## Images
 
+The icon has its own dark background, so the same file works in light and dark themes.
+
 | Image | Use |
 | --- | --- |
-| [`icon.png`](../plugins/podgagement/assets/icon.png) | 512×512, clear background. Zapier, Claude, ClawHub. |
-| [`icon-dark.png`](../plugins/podgagement/assets/icon-dark.png) | 512×512, for dark backgrounds |
-| [`logo.png`](../plugins/podgagement/assets/logo.png) | 512×512, white background. OpenAI, Google, Muse. |
-| [`logo-1024.png`](assets/logo-1024.png) | 1024×1024, white background |
+| [`icon-1024.png`](assets/icon-1024.png) | 1024×1024 square. Upload it to Claude, Google, and Muse. |
+| [`icon-round-1024.png`](assets/icon-round-1024.png) | 1024×1024, round, with a clear background. Upload it to Zapier. |
+| [`banner.png`](assets/banner.png) | 1280×640. The Hermes catalog card, and GitHub's preview image (the repo's **Settings > Social preview**). |
+| [`icon.png`](../plugins/podgagement/assets/icon.png) | 512×512 square, inside the plugin. ChatGPT, Codex, and Grok Build read it from there. |
+| [`icon-round.png`](../plugins/podgagement/assets/icon-round.png) | 512×512 round, inside the plugin. Antigravity reads it from there. |
 
-xAI asks for the logo's web address: `https://raw.githubusercontent.com/theDanielJLewis/podgagement-plugins/main/submissions/assets/logo-1024.png`
+If you make a Podgagement GitHub organization, use `icon-1024.png` as its picture. That way the owner's picture matches wherever GitHub shows it.
 
 ## Data handling answers
 

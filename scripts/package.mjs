@@ -7,7 +7,7 @@ import { PLUGIN, ROOT, config, geminiExtension, openaiMcp, openaiPlugin, toJson 
 const { name, version } = config
 const path = relative => fileURLToPath(new URL(relative, ROOT))
 const run = (command, args, cwd = path('.')) => execFileSync(command, args, { cwd, encoding: 'utf8' }).trim()
-const license = config.license ? ['LICENSE'] : []
+const license = ['LICENSE']
 
 await rm(path('dist'), { recursive: true, force: true })
 
@@ -63,6 +63,7 @@ maintainer: ${config.author.name}
 tier: community
 category: tools
 docs_url: ${config.repository}/tree/main/${PLUGIN}
+image: ${config.repository.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/${sha}/submissions/assets/banner.png
 requires_hermes: ">=0.21.6"
 readme: true
 platforms: []
@@ -76,4 +77,3 @@ capabilities:
 
 console.log(`Made dist/ for ${name} ${version} at ${sha.slice(0, 7)}.`)
 if (dirty) console.warn('The plugin has uncommitted changes. Commit and push, then run this again before using the catalog entries.')
-if (!config.license) console.warn('No license is set. Claude and Grok Build refuse plugins without one.')

@@ -1,6 +1,7 @@
 {
   "name": "podgagement-plugins",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "description": "Podgagement plugins for AI apps, and the Zapier integration.",
   "engines": { "node": ">=22" },

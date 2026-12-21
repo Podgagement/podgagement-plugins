@@ -63,4 +63,8 @@ When your AI app uses a Podgagement tool, it sends that request to Podgagement, 
 
 With a connection that can make changes, the app can update settings, tags, widgets, and pages, invite or remove team members, and delete some items. The skills tell it to ask you first.
 
+## License
+
+Free to use with your Podgagement account, including for a podcast that makes money. You may not sell it, republish it, or use it in another product. See [LICENSE](LICENSE) for the full terms. Copyright D.Joseph Design LLC.
+
 [Privacy policy](https://podgagement.com/privacy-policy/) · [Terms of service](https://podgagement.com/terms-of-service/) · [Get help](https://podgagement.com/contact/) · [All tools](https://app.podgagement.com/api/v3/docs)

@@ -24,9 +24,9 @@ const openaiInterface = {
   defaultPrompt: config.prompts,
   brandColor: config.brandColor,
   brandColorDark: config.brandColorDark,
+  // The icon has its own dark background, so one file works in light and dark themes.
   composerIcon: './assets/icon.png',
-  composerIconDark: './assets/icon-dark.png',
-  logo: './assets/logo.png',
+  logo: './assets/icon.png',
 }
 
 const openai = { interface: openaiInterface, onboardingSkill: './skills/podcast-setup/SKILL.md' }
@@ -93,13 +93,14 @@ export const manifests = {
   [`${PLUGIN}/.cursor-plugin/plugin.json`]: {
     ...common,
     displayName: config.displayName,
-    logo: 'assets/logo.png',
+    logo: 'assets/icon.png',
   },
   [`${PLUGIN}/.antigravity-plugin/plugin.json`]: {
     $schema: 'https://antigravity.google/schemas/v1/plugin.json',
     ...common,
     displayName: config.displayName,
-    logo: 'assets/logo.png',
+    // Antigravity wants transparent space around the icon.
+    logo: 'assets/icon-round.png',
     suggestedPrompts: config.prompts,
   },
   [`${PLUGIN}/mcp_config.json`]: { mcpServers: { [name]: { url: mcp.url } } },

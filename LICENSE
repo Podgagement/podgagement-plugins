@@ -1,0 +1,44 @@
+Podgagement Plugin License
+
+Copyright (c) 2026 D.Joseph Design LLC. All rights reserved.
+
+This license covers the files in this repository (the "Software"). Podgagement's
+apps, servers, and services aren't part of the Software and have their own terms.
+
+1. Use. You may install and use the Software for free to connect AI apps,
+   agents, and automation tools to your own Podgagement account. You may do this
+   for a podcast or business that makes money.
+
+2. Your own changes. You may change your own copy of the Software and use it
+   with Podgagement. You may not share or publish changed copies.
+
+3. Directories. App directories, marketplaces, catalogs, and integration
+   platforms that D.Joseph Design LLC submits the Software to may host, copy,
+   display, and distribute unchanged copies so their users can install it, and
+   may use the Podgagement name and logo to list it. Viewing and forking this
+   repository on GitHub, as GitHub's terms allow, is also permitted.
+
+4. Limits. You may not:
+   a. sell, rent, lease, or sublicense the Software, or charge for access to
+      it, on its own or as part of another product or service;
+   b. publish or distribute the Software or any part of it, changed or not,
+      except as section 3 allows; or
+   c. use the Software or any part of it in a product that competes with
+      Podgagement, or that connects to a service other than Podgagement.
+
+5. Names and logos. This license gives no rights to the Podgagement name, logo,
+   or other trademarks, beyond naming the Software accurately.
+
+6. Ending. If you break these terms, your license ends right away. You must then
+   stop using the Software and delete your copies.
+
+7. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+8. No liability. IN NO EVENT SHALL D.JOSEPH DESIGN LLC BE LIABLE FOR ANY CLAIM,
+   DAMAGES, OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT, OR OTHERWISE, ARISING
+   FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+Every right not given here is reserved. To ask for other permissions, contact
+Podgagement at https://podgagement.com/contact/.

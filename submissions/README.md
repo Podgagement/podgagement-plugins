@@ -8,28 +8,33 @@ Copy to paste is in [listing.md](listing.md), and every tool's category is in [t
 
 | Where | What you submit | Account you need | Ready? |
 | --- | --- | --- | --- |
-| [Claude](#claude) | Connector address, then the plugin's GitHub folder | Paid Claude plan | After the license and server changes |
+| [Claude](#claude) | Connector address, then the plugin's GitHub folder | Paid Claude plan | After the server changes |
 | [ChatGPT and Codex](#chatgpt-and-codex) | ZIP file | OpenAI Platform with a verified identity | After the server changes, demo account, and video |
-| [Grok Bot and Cursor](#grok-bot-and-cursor) | Form | None stated; asks for a work email | After the license |
-| [Grok Build](#grok-build) | Pull request | GitHub | After the license; better from a Podgagement GitHub organization |
+| [Grok Build](#grok-build) | Pull request | GitHub | Yes; better from a Podgagement GitHub organization |
 | [Hermes Agent](#hermes-agent) | Pull request | GitHub | Yes |
-| [OpenClaw](#openclaw-clawhub) | One command | GitHub | Yes |
 | [Gemini app and Google Search](#gemini-app-and-google-search) | Server address | Google Connected Console, by application | Apply now; submit after the server changes |
-| [Antigravity](#antigravity) | Form | Google | After the license |
-| [Gemini CLI](#gemini-cli) | GitHub release and topic | GitHub | After the license |
+| [Antigravity](#antigravity) | Form | Google | Yes |
+| [Gemini CLI](#gemini-cli) | GitHub release and topic | GitHub | Yes |
 | [Muse](#muse) | Server address | Muse platform with a verified business | After the server changes and demo account |
 | [Zapier](#zapier) | The `zapier` folder | Zapier, with a Podgagement email address | After registering and connecting it |
+
+### Left out on purpose
+
+The plugin's license lets people use it for free but not sell it, so it isn't open source. Two directories need open source:
+
+- **Grok Bot and Cursor:** xAI's marketplace accepts only open source plugins. People can still add Podgagement in Grok as a custom connector with `https://mcp.podgagement.com`.
+- **OpenClaw (ClawHub):** ClawHub releases every skill under MIT-0, which lets anyone sell it. People can still install the plugin from this repo.
 
 ## Do these first
 
 Several directories need the same things.
 
-1. **Choose a license.** Claude and xAI refuse a plugin without one. Set `license` in `plugin.config.json` (such as `"MIT"`), add the license text as `LICENSE` in the repo root and in `plugins/podgagement`, run `npm run build` and `npm run check`, then push.
-2. **Make a demo account** for reviewers, with sample reviews, messages, sponsor inquiries, rankings, and stats, on a plan that includes everything. It must log in with only an email and password: no emailed codes, login links, or two-factor login. Keep it working for as long as you're listed, and never put real listeners' messages in it. Give its password only in each company's private form, never in this repo.
-3. **Update the server's tool labels.** OpenAI, Claude, and Google all want `destructiveHint: true` on tools that replace or remove something. [tools.md](tools.md) lists the right value for every tool.
-4. **Keep credentials out of the tools.** OpenAI doesn't allow tools that collect passwords, API keys, or tokens. `connect_buzzsprout`, `connect_captivate`, `connect_transistor`, and the password in `update_sponsor_kit_settings` do. Leave them out of the server's tool list, and have people do those steps in Podgagement.
-5. **Offer fewer tools to Google.** It flags servers with dozens of tools, and Podgagement has 131. You can switch tools off one by one in Google's console, or give Google a shorter list from the server.
-6. **Record a short video** for OpenAI that shows the five test cases in `plugin.config.json` working. Put it at a link reviewers can open.
+1. **Make a demo account** for reviewers, with sample reviews, messages, sponsor inquiries, rankings, and stats, on a plan that includes everything. It must log in with only an email and password: no emailed codes, login links, or two-factor login. Keep it working for as long as you're listed, and never put real listeners' messages in it. Give its password only in each company's private form, never in this repo.
+2. **Update the server's tool labels.** OpenAI, Claude, and Google all want `destructiveHint: true` on tools that replace or remove something. [tools.md](tools.md) lists the right value for every tool.
+3. **Keep credentials out of the tools.** OpenAI doesn't allow tools that collect passwords, API keys, or tokens. `connect_buzzsprout`, `connect_captivate`, `connect_transistor`, and the password in `update_sponsor_kit_settings` do. Leave them out of the server's tool list, and have people do those steps in Podgagement.
+4. **Offer fewer tools to Google.** It flags servers with dozens of tools, and Podgagement has 131. You can switch tools off one by one in Google's console, or give Google a shorter list from the server.
+5. **Record a short video** for OpenAI that shows the five test cases in `plugin.config.json` working. Put it at a link reviewers can open.
+6. **Give the server an icon.** Claude may show the favicon from the connector's address, and `https://mcp.podgagement.com` has none. Serve the icon there as `/favicon.ico` and as a `<link rel="icon">`. [listing.md](listing.md#images) has the files.
 7. **Consider a Podgagement GitHub organization.** xAI questions brand plugins that come from a personal account. If you move the repo, update `repository` in `plugin.config.json`, the install commands in both READMEs, and the links in `listing.md`, before you submit anywhere.
 
 Then make the files: `npm run package` writes them to `dist/`. Run it again after every push, because the Hermes and Grok Build entries name an exact commit.
@@ -42,7 +47,7 @@ Then make the files: `npm run package` writes them to `dist/`. Run it again afte
 | Google | `/.well-known/google-connected-apps` | `{"verification_tokens": ["…"]}`, with no redirect |
 | Muse | `/.well-known/muse-challenge/<token>` | The token. Meta's public docs don't describe this. It comes from what other companies publish, so follow the form. |
 
-Each form gives you the token. Add it to the server, check that the address opens in a browser, and then select Verify. No file is needed for Claude, xAI, Hermes, ClawHub, or Zapier.
+Each form gives you the token. Add it to the server, check that the address opens in a browser, and then select Verify. No file is needed for Claude, xAI, Hermes, or Zapier.
 
 ---
 
@@ -101,22 +106,6 @@ To change test cases later, edit `plugin.config.json` and upload a new ZIP. They
 
 Sources: [submitting](https://developers.openai.com/plugins/deploy/submission), [guidelines](https://developers.openai.com/plugins/plugin-guidelines), [building plugins](https://developers.openai.com/plugins/build/plugins)
 
-## Grok Bot and Cursor
-
-xAI's one form covers Grok Bot and Cursor. Grok itself is marked "coming soon".
-
-**You need:** a work email and an organization name. The plugin must be open source, so choose a license first.
-
-1. Open https://grok.com/marketplace/submit-a-plugin.
-2. Fill in your name, work email, organization **Podgagement**, and handle `podgagement`.
-3. Plugin: `https://github.com/theDanielJLewis/podgagement-plugins`.
-4. Logo: the web address in [listing.md](listing.md#images).
-5. Paste the long description. Choose **Grok Bot** and **Cursor**.
-6. How to test it: ask for private contact to send the demo account, and list the three example prompts. Don't put a password in this form.
-7. Confirm that you tested it in the app, agree to the [publisher terms](https://cursor.com/marketplace-publisher-terms), and submit. Someone reviews every plugin.
-
-Sources: [form](https://grok.com/marketplace/submit-a-plugin), [Grok Bot and MCP](https://docs.grok.com/grok-bot/mcp), [plugin format](https://cursor.com/docs/reference/plugins)
-
 ## Grok Build
 
 Grok Build is xAI's coding tool. It has its own list on GitHub.
@@ -142,15 +131,6 @@ For later versions, send a pull request that changes `sha` and `version`.
 
 Source: [catalog rules](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/README.md)
 
-## OpenClaw (ClawHub)
-
-1. `npm i -g clawhub`, then `clawhub login`. It uses GitHub, and very new GitHub accounts can't publish.
-2. See what will be published: `clawhub package publish plugins/podgagement --version 1.0.0 --display-name Podgagement --dry-run`
-3. Run it again without `--dry-run`. Commit and push first, because it records the commit.
-4. It stays hidden until automatic security checks finish. `--wait` waits for the result.
-
-Source: [ClawHub publishing](https://docs.openclaw.ai/clawhub/publishing)
-
 ## Gemini app and Google Search
 
 Google's Connected Apps Platform opened as a preview on October 28, 2026. It's the only way into the official list for the Gemini app.
@@ -159,7 +139,7 @@ Google's Connected Apps Platform opened as a preview on October 28, 2026. It's t
 
 1. In [Connected Console](https://connected.google.com/console), select **Create app**, accept the terms, and name it **Podgagement**.
 2. Choose a category and **MCP server**. **You can't change either later.**
-3. **App details:** use the Google text in [listing.md](listing.md) and `logo.png`.
+3. **App details:** use the Google text and `icon-1024.png` from [listing.md](listing.md).
 4. **MCP and tools setup:** enter `https://mcp.podgagement.com`, and prove you own the domain ([how](#proving-you-own-the-domain)).
 5. **Authorization:** User-delegated, then **Client ID metadata or Dynamic client registration**. Log in with an account that can see every tool.
 6. Select **Sync tools**. Switch off the ones you don't need. A good first set is the read tools the skills use, plus tags and search terms. Turn on **User confirmation** for any that make changes.
@@ -198,7 +178,7 @@ Muse is Meta's personal AI agent. It lists services as *connectors* and has no p
 
 1. Open https://platform.muse.ai and submit a connector.
 2. **Overview:** use the long description. Explain why it beats browsing: it reads every platform and country at once, and can act on the results.
-3. **Business:** verification documents, `logo.png`, and the privacy and terms links.
+3. **Business:** verification documents, `icon-1024.png`, and the privacy and terms links.
 4. **Data questions:** use [the answers here](listing.md#data-handling-answers), and add how long you keep data and how people delete it.
 5. **Server:** `https://mcp.podgagement.com`, OAuth, with `mcp:read` and `mcp:write`. Say that people can choose read only, which Muse asks for.
 6. **Tools:** link to [tools.md](tools.md), which sorts them into Muse's Read, Write, and Sensitive write, and to the [API docs](https://app.podgagement.com/api/v3/docs) for inputs, results, errors, and limits.
@@ -219,7 +199,7 @@ Before you can submit:
 1. At least **three people** each have a live Zap that uses it. Invite members with `zapier-platform users:add` or the sharing link.
 2. Your own account has a live Zap that ran successfully for **every** trigger, search, and action: 14 in all. One Zap can cover several.
 3. Zapier's testers can log in: a lasting demo account for `integration-testing@zapier.com`.
-4. Logo: `icon.png`. Homepage: https://podgagement.com. Category: the closest to podcasting or marketing. Description: the Zapier one in [listing.md](listing.md).
+4. Logo: `icon-round-1024.png`, since Zapier wants a clear background. Homepage: https://podgagement.com. Category: the closest to podcasting or marketing. Description: the Zapier one in [listing.md](listing.md).
 5. `zapier-platform validate` has no errors or publishing tasks left.
 
 Then open https://developer.zapier.com, choose the integration, and select **Publish**, fill in the form, and select **Submit for Review**. Zapier answers within a week. It's listed as a beta for 90 days, then becomes public. Zapier adds you to its partner program at that point.

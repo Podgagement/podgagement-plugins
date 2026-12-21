@@ -1,3 +1,5 @@
+<img src="../plugins/podgagement/assets/icon.png" alt="" width="96">
+
 # Podgagement for Zapier
 
 Connects Podgagement to thousands of other apps. It uses Podgagement's public API and logs in with OAuth, so nobody pastes an API key.
@@ -77,3 +79,7 @@ Only the owner should do this. It makes a permanent, private integration in your
 Raise `version` in `package.json`, then run `npm test` and `zapier-platform push`. Copy the two settings with `zapier-platform env:set` for the new version, then `zapier-platform promote` and `zapier-platform migrate`.
 
 Once it's public, don't rename or remove keys, such as `new_review` or `share_link`. That breaks people's Zaps.
+
+## License
+
+Free to use with your Podgagement account, including for a podcast that makes money. You may not sell it, republish it, or use it in another product. See [LICENSE](LICENSE) for the full terms. Copyright D.Joseph Design LLC.

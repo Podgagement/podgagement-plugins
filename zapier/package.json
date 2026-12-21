@@ -2,6 +2,7 @@
   "name": "podgagement-zapier",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "description": "Podgagement's Zapier integration.",
   "exports": "./index.js",

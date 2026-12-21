@@ -1,3 +1,5 @@
+<img src="plugins/podgagement/assets/icon.png" alt="" width="96">
+
 # Podgagement plugins
 
 Official plugins that connect AI apps and Zapier to [Podgagement](https://podgagement.com), so you can ask how your podcast is doing and act on the answer.
@@ -48,3 +50,7 @@ cd zapier && npm install && npm test
 To release a change, raise `version` in `plugin.config.json`, run `npm run build` and `npm run check`, and push.
 
 Found a problem? [Open an issue](https://github.com/theDanielJLewis/podgagement-plugins/issues). For help with your account, [contact Podgagement](https://podgagement.com/contact/).
+
+## License
+
+Free to use with your Podgagement account, including for a podcast that makes money. You may not sell it, republish it, or use it in another product. See [LICENSE](LICENSE) for the full terms. Copyright D.Joseph Design LLC.

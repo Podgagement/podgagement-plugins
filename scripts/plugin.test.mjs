@@ -72,7 +72,7 @@ test("OpenAI's listing limits", () => {
   assert.ok(listing.longDescription.length <= 4000)
   assert.ok(listing.defaultPrompt.length <= 3 && listing.defaultPrompt.every(prompt => prompt.length <= 128))
   for (const key of ['websiteURL', 'supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) assert.match(listing[key], /^https:\/\//)
-  for (const key of ['composerIcon', 'composerIconDark', 'logo']) read(`${PLUGIN}/${listing[key]}`)
+  for (const key of ['composerIcon', 'logo']) read(`${PLUGIN}/${listing[key]}`)
   read(`${PLUGIN}/${onboardingSkill}`)
   assert.equal(review.test_cases.positive.length, 5)
   assert.equal(review.test_cases.negative.length, 3)
@@ -87,7 +87,7 @@ test("Antigravity's description length", () => {
 })
 
 test('icons are square PNGs', () => {
-  for (const file of ['icon.png', 'icon-dark.png', 'logo.png']) {
+  for (const file of ['icon.png', 'icon-round.png']) {
     const png = readFileSync(new URL(`${PLUGIN}/assets/${file}`, ROOT))
     assert.equal(png.toString('latin1', 1, 4), 'PNG')
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [512, 512])
@@ -103,9 +103,10 @@ test('the plugin folder has only plain files, and no contact details or secrets'
   }
 })
 
-test('the license is stated everywhere once it is chosen', { skip: !config.license && 'no license chosen yet' }, () => {
+test('the license is stated everywhere', () => {
   read('LICENSE')
   assert.equal(read(`${PLUGIN}/LICENSE`), read('LICENSE'))
+  assert.equal(read('zapier/LICENSE'), read('LICENSE'))
   for (const [path, value] of Object.entries(manifests)) {
     if (path.endsWith('/plugin.json')) assert.equal(value.license, config.license, path)
   }
