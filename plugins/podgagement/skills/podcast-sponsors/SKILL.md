@@ -21,7 +21,7 @@ description: Prepare a podcast's Sponsor kit and media kit, make private links f
 
 Look for what would make a sponsor hesitate: no ad formats or rates, no message, nothing about the audience, no reviews, or no download stats. `get_stats_overview(podcastId)` shows whether download stats are available, and `list_sponsor_kit_reviews(podcastId)` the reviews it could show.
 
-To change which rankings the kit shows, send the user to the Sponsor kit's settings in Podgagement. `get_sponsor_kit_options(podcastId)` lists every choice, which can be thousands of rankings and too long to read here, so don't call it for a general review.
+To choose which stats and rankings the kit shows, use `get_sponsor_kit_options(podcastId, rankingsLimit: 25, searchRankingsLimit: 25)`. Always set both limits, because a podcast can have thousands of rankings. They come best first, and `rankingsTotal` and `searchRankingsTotal` say how many there are. Add `currentOnly: true` for only the ones it holds now, and page with `rankingsOffset` or `searchRankingsOffset` if the user wants to look further. Use their keys in `update_sponsor_kit_settings`.
 
 Suggest the two or three changes that matter most. Once approved:
 

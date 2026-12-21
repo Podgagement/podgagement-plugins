@@ -5,6 +5,10 @@ import { readFile, writeFile } from 'node:fs/promises'
 
 const SPEC_URL = 'https://app.podgagement.com/api/v3/openapi.json'
 const FILE = new URL('../spec/tools.json', import.meta.url)
+// The REST API has these, but the AI server leaves them out, because directories don't allow tools
+// that collect passwords or keys. People do these steps in Podgagement instead.
+const NOT_ON_MCP = ['connect_buzzsprout', 'connect_captivate', 'connect_transistor']
+const NOT_ON_MCP_INPUTS = { update_sponsor_kit_settings: ['password'] }
 const KEEP = ['type', 'enum', 'format', 'pattern', 'minimum', 'maximum', 'minLength', 'maxLength', 'minItems', 'maxItems', 'default']
 
 const response = await fetch(SPEC_URL)
@@ -30,7 +34,7 @@ function slim(raw) {
 const tools = {}
 for (const [path, methods] of Object.entries(spec.paths)) {
   for (const [method, operation] of Object.entries(methods)) {
-    if (!operation?.operationId) continue
+    if (!operation?.operationId || NOT_ON_MCP.includes(operation.operationId)) continue
     const body = operation.requestBody?.content?.['application/json']?.schema
     const input = { properties: {}, required: [] }
     for (const parameter of operation.parameters ?? []) {
@@ -41,6 +45,10 @@ for (const [path, methods] of Object.entries(spec.paths)) {
       const { properties = {}, required = [] } = slim(body)
       Object.assign(input.properties, properties)
       input.required.push(...required)
+    }
+    for (const name of NOT_ON_MCP_INPUTS[operation.operationId] ?? []) {
+      delete input.properties[name]
+      input.required = input.required.filter(key => key !== name)
     }
     tools[operation.operationId] = {
       title: operation.summary,

@@ -1,6 +1,6 @@
 # How to submit Podgagement
 
-Checked on **December 16, 2026** against each company's own documentation. These programs change often, so open the linked page before you start.
+Checked on **December 21, 2026** against each company's own documentation. These programs change often, so open the linked page before you start.
 
 Copy to paste is in [listing.md](listing.md), and every tool's category is in [tools.md](tools.md).
 
@@ -8,14 +8,14 @@ Copy to paste is in [listing.md](listing.md), and every tool's category is in [t
 
 | Where | What you submit | Account you need | Ready? |
 | --- | --- | --- | --- |
-| [Claude](#claude) | Connector address, then the plugin's GitHub folder | Paid Claude plan | After the server changes |
-| [ChatGPT and Codex](#chatgpt-and-codex) | ZIP file | OpenAI Platform with a verified identity | After the server changes, demo account, and video |
+| [Claude](#claude) | Connector address, then the plugin's GitHub folder | Paid Claude plan | Yes |
+| [ChatGPT and Codex](#chatgpt-and-codex) | ZIP file | OpenAI Platform with a verified identity | After the demo account and video |
 | [Grok Build](#grok-build) | Pull request | GitHub | Yes; better from a Podgagement GitHub organization |
 | [Hermes Agent](#hermes-agent) | Pull request | GitHub | Yes |
-| [Gemini app and Google Search](#gemini-app-and-google-search) | Server address | Google Connected Console, by application | Apply now; submit after the server changes |
+| [Gemini app and Google Search](#gemini-app-and-google-search) | Server address | Google Connected Console, by application | Apply now; submit once approved |
 | [Antigravity](#antigravity) | Form | Google | Yes |
 | [Gemini CLI](#gemini-cli) | GitHub release and topic | GitHub | Yes |
-| [Muse](#muse) | Server address | Muse platform with a verified business | After the server changes and demo account |
+| [Muse](#muse) | Server address | Muse platform with a verified business | After the demo account |
 | [Zapier](#zapier) | The `zapier` folder | Zapier, with a Podgagement email address | After registering and connecting it |
 
 ### Left out on purpose
@@ -27,15 +27,12 @@ The plugin's license lets people use it for free but not sell it, so it isn't op
 
 ## Do these first
 
-Several directories need the same things.
+Several directories need the same things. The server is ready: it sends `readOnlyHint`, `destructiveHint`, and `openWorldHint` on every tool, leaves out tools that take passwords or keys, has an icon, and answers each company's domain check once you add its token.
 
 1. **Make a demo account** for reviewers, with sample reviews, messages, sponsor inquiries, rankings, and stats, on a plan that includes everything. It must log in with only an email and password: no emailed codes, login links, or two-factor login. Keep it working for as long as you're listed, and never put real listeners' messages in it. Give its password only in each company's private form, never in this repo.
-2. **Update the server's tool labels.** OpenAI, Claude, and Google all want `destructiveHint: true` on tools that replace or remove something. [tools.md](tools.md) lists the right value for every tool.
-3. **Keep credentials out of the tools.** OpenAI doesn't allow tools that collect passwords, API keys, or tokens. `connect_buzzsprout`, `connect_captivate`, `connect_transistor`, and the password in `update_sponsor_kit_settings` do. Leave them out of the server's tool list, and have people do those steps in Podgagement.
-4. **Offer fewer tools to Google.** It flags servers with dozens of tools, and Podgagement has 131. You can switch tools off one by one in Google's console, or give Google a shorter list from the server.
-5. **Record a short video** for OpenAI that shows the five test cases in `plugin.config.json` working. Put it at a link reviewers can open.
-6. **Give the server an icon.** Claude may show the favicon from the connector's address, and `https://mcp.podgagement.com` has none. Serve the icon there as `/favicon.ico` and as a `<link rel="icon">`. [listing.md](listing.md#images) has the files.
-7. **Consider a Podgagement GitHub organization.** xAI questions brand plugins that come from a personal account. If you move the repo, update `repository` in `plugin.config.json`, the install commands in both READMEs, and the links in `listing.md`, before you submit anywhere.
+2. **Offer fewer tools to Google.** It flags servers with dozens of tools, and Podgagement's AI server has 128. You can switch tools off one by one in Google's console, or give Google a shorter list from the server.
+3. **Record a short video** for OpenAI that shows the five test cases in `plugin.config.json` working. Put it at a link reviewers can open.
+4. **Consider a Podgagement GitHub organization.** xAI questions brand plugins that come from a personal account. If you move the repo, update `repository` in `plugin.config.json`, the install commands in both READMEs, and the links in `listing.md`, before you submit anywhere.
 
 Then make the files: `npm run package` writes them to `dist/`. Run it again after every push, because the Hermes and Grok Build entries name an exact commit.
 
