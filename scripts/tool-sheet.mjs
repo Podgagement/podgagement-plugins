@@ -35,7 +35,11 @@ const OPEN_WORLD = new Set([
   'update_love_widget', 'update_social_proof_widget', 'update_rankings_widget', 'delete_widget', 'invite_team_members',
   'resend_team_invitation', 'convert_recipients_to_team', 'update_sponsor_kit_settings', 'set_sponsor_kit_enabled',
   'tag_sponsor_kit_reviews', 'arrange_sponsor_kit_reviews', 'add_sponsor_logo', 'update_sponsor_logo',
-  'delete_sponsor_logo',
+  'delete_sponsor_logo', 'update_account_settings', 'add_search_term', 'assign_search_term', 'unassign_search_term',
+  'get_chart', 'get_chart_neighbors', 'browse_search_results', 'get_search_results_snapshot', 'get_stats_overview',
+  'get_stats_episodes', 'get_stats_audience', 'get_stats_apps', 'get_stats_history', 'get_stats_connections',
+  'get_sponsor_kit', 'get_sponsor_kit_options', 'create_sponsor_kit_link', 'delete_sponsor_kit_link',
+  'disconnect_stats_host', 'suggest_search_terms', 'add_comparison_podcast',
 ])
 
 for (const name of [...ADDS, ...SENSITIVE, ...REPLACES, ...OPEN_WORLD]) if (!(name in tools)) throw new Error(`There is no tool called ${name}.`)
@@ -56,7 +60,7 @@ All ${count(() => true)} tools on Podgagement's AI server: ${count(([, { access 
 
 - **Category** uses Muse's definitions. A sensitive write can't be undone, sends an email, changes who has access, or takes a password or token.
 - **destructiveHint** is true for anything that replaces, removes, or turns off something, even if it can be undone. This is what OpenAI, Claude, and Google ask for.
-- **openWorldHint** is true for tools that reach outside Podgagement: live searches, hosting companies, email to other people, and public pages and widgets.
+- **openWorldHint** is true for tools that reach outside Podgagement: live requests to Apple, Spotify, OP3, or a hosting company, email to other people, and public pages and widgets. It's true even if a tool only does so sometimes.
 - The server sends both. The checks here don't read them, so compare after the server changes.
 - The REST API also has \`connect_buzzsprout\`, \`connect_captivate\`, and \`connect_transistor\`, and a Sponsor kit password. The AI server leaves them out, because they take passwords or keys.
 - **Plan** is blank when every plan has the tool.

@@ -5,7 +5,7 @@ All 128 tools on Podgagement's AI server: 65 that only read and 63 that make cha
 
 - **Category** uses Muse's definitions. A sensitive write can't be undone, sends an email, changes who has access, or takes a password or token.
 - **destructiveHint** is true for anything that replaces, removes, or turns off something, even if it can be undone. This is what OpenAI, Claude, and Google ask for.
-- **openWorldHint** is true for tools that reach outside Podgagement: live searches, hosting companies, email to other people, and public pages and widgets.
+- **openWorldHint** is true for tools that reach outside Podgagement: live requests to Apple, Spotify, OP3, or a hosting company, email to other people, and public pages and widgets. It's true even if a tool only does so sometimes.
 - The server sends both. The checks here don't read them, so compare after the server changes.
 - The REST API also has `connect_buzzsprout`, `connect_captivate`, and `connect_transistor`, and a Sponsor kit password. The AI server leaves them out, because they take passwords or keys.
 - **Plan** is blank when every plan has the tool.
@@ -16,7 +16,7 @@ All 128 tools on Podgagement's AI server: 65 that only read and 63 that make cha
 | --- | --- | --- | --- | --- | --- |
 | `get_me` | Get the current user | Read | false | false |  |
 | `get_account_settings` | Get your settings | Read | false | false |  |
-| `update_account_settings` | Update your settings | Write | true | false |  |
+| `update_account_settings` | Update your settings | Write | true | true |  |
 
 ## Podcasts
 
@@ -85,36 +85,36 @@ All 128 tools on Podgagement's AI server: 65 that only read and 63 that make cha
 | `get_rankings_overview` | Get the rankings overview | Read | false | false | Constellation |
 | `list_ranking_charts` | List chart rankings | Read | false | false | Constellation |
 | `get_ranking_history` | Get ranking history | Read | false | false | Constellation |
-| `get_chart_neighbors` | Get chart neighbors | Read | false | false | Constellation |
+| `get_chart_neighbors` | Get chart neighbors | Read | false | true | Constellation |
 | `get_default_chart` | Get the default chart | Read | false | false | Constellation |
 | `set_default_chart` | Set the default chart | Write | true | false | Constellation |
 | `clear_default_chart` | Clear the default chart | Write | true | false | Constellation |
 | `list_comparison_podcasts` | List comparison podcasts | Read | false | false | Constellation |
-| `add_comparison_podcast` | Add a comparison podcast | Write | false | false | Constellation |
+| `add_comparison_podcast` | Add a comparison podcast | Write | false | true | Constellation |
 | `remove_comparison_podcast` | Remove a comparison podcast | Write | true | false | Constellation |
 | `search_comparison_podcasts` | Search podcasts to compare | Read | false | true | Constellation |
 | `list_chart_options` | List chart options | Read | false | false | Constellation |
-| `get_chart` | Get a podcast chart | Read | false | false | Constellation |
+| `get_chart` | Get a podcast chart | Read | false | true | Constellation |
 
 ## SEO & search rankings
 
 | Tool | What it does | Category | destructiveHint | openWorldHint | Plan |
 | --- | --- | --- | --- | --- | --- |
 | `list_search_terms` | List search terms | Read | false | false | Constellation |
-| `add_search_term` | Track a search term | Write | false | false | Constellation |
+| `add_search_term` | Track a search term | Write | false | true | Constellation |
 | `list_account_search_terms` | List the account's search terms | Read | false | false | Constellation |
-| `suggest_search_terms` | Suggest search terms | Write | false | false | Constellation |
+| `suggest_search_terms` | Suggest search terms | Write | false | true | Constellation |
 | `preview_search_term` | Preview a search term | Read | false | true | Constellation |
 | `get_search_term_status` | Get a search term's collection status | Read | false | false | Constellation |
-| `assign_search_term` | Assign a search term | Write | false | false | Constellation |
-| `unassign_search_term` | Unassign a search term | Write | true | false | Constellation |
+| `assign_search_term` | Assign a search term | Write | false | true | Constellation |
+| `unassign_search_term` | Unassign a search term | Write | true | true | Constellation |
 | `add_comparison_search_term` | Add a comparison search term | Write | false | false | Constellation |
 | `remove_comparison_search_term` | Remove a comparison search term | Write | true | false | Constellation |
 | `get_seo_overview` | Get the SEO overview | Read | false | false | Constellation |
-| `get_search_results_snapshot` | Get top search results and competitors | Read | false | false | Constellation |
+| `get_search_results_snapshot` | Get top search results and competitors | Read | false | true | Constellation |
 | `list_search_rankings` | List search rankings | Read | false | false | Constellation |
 | `get_search_ranking_history` | Get search ranking history | Read | false | false | Constellation |
-| `browse_search_results` | Browse search results | Read | false | false | Constellation |
+| `browse_search_results` | Browse search results | Read | false | true | Constellation |
 | `set_default_search_chart` | Set the default search ranking chart | Write | true | false | Constellation |
 | `clear_default_search_chart` | Clear the default search ranking chart | Write | true | false | Constellation |
 
@@ -130,17 +130,17 @@ All 128 tools on Podgagement's AI server: 65 that only read and 63 that make cha
 
 | Tool | What it does | Category | destructiveHint | openWorldHint | Plan |
 | --- | --- | --- | --- | --- | --- |
-| `get_stats_overview` | Get download stats overview | Read | false | false |  |
-| `get_stats_episodes` | Get episode download stats | Read | false | false |  |
-| `get_stats_audience` | Get audience stats | Read | false | false |  |
-| `get_stats_apps` | Get app and device stats | Read | false | false |  |
-| `get_stats_history` | Get download history | Read | false | false |  |
+| `get_stats_overview` | Get download stats overview | Read | false | true |  |
+| `get_stats_episodes` | Get episode download stats | Read | false | true |  |
+| `get_stats_audience` | Get audience stats | Read | false | true |  |
+| `get_stats_apps` | Get app and device stats | Read | false | true |  |
+| `get_stats_history` | Get download history | Read | false | true |  |
 | `refresh_stats` | Refresh download stats | Write | false | true |  |
 | `get_stats_refresh_status` | Get stats refresh status | Read | false | false |  |
-| `get_stats_connections` | Get stats connections | Read | false | false |  |
+| `get_stats_connections` | Get stats connections | Read | false | true |  |
 | `list_stats_host_shows` | List shows on a connected host | Read | false | true |  |
 | `choose_stats_host_show` | Choose the show on a connected host | Write | true | true |  |
-| `disconnect_stats_host` | Disconnect a stats host | **Sensitive write** | true | false |  |
+| `disconnect_stats_host` | Disconnect a stats host | **Sensitive write** | true | true |  |
 
 ## Widgets
 
@@ -194,13 +194,13 @@ All 128 tools on Podgagement's AI server: 65 that only read and 63 that make cha
 
 | Tool | What it does | Category | destructiveHint | openWorldHint | Plan |
 | --- | --- | --- | --- | --- | --- |
-| `get_sponsor_kit` | Get the Sponsor kit | Read | false | false | Constellation |
+| `get_sponsor_kit` | Get the Sponsor kit | Read | false | true | Constellation |
 | `update_sponsor_kit_settings` | Update Sponsor kit settings | **Sensitive write** | true | true | Constellation |
-| `get_sponsor_kit_options` | Get Sponsor kit options | Read | false | false | Constellation |
+| `get_sponsor_kit_options` | Get Sponsor kit options | Read | false | true | Constellation |
 | `set_sponsor_kit_enabled` | Turn the Sponsor kit on or off | **Sensitive write** | true | true | Constellation |
-| `create_sponsor_kit_link` | Make a private Sponsor kit link | Write | false | false | Constellation |
+| `create_sponsor_kit_link` | Make a private Sponsor kit link | Write | false | true | Constellation |
 | `rename_sponsor_kit_link` | Rename a private Sponsor kit link | Write | true | false | Constellation |
-| `delete_sponsor_kit_link` | Delete a private Sponsor kit link | **Sensitive write** | true | false | Constellation |
+| `delete_sponsor_kit_link` | Delete a private Sponsor kit link | **Sensitive write** | true | true | Constellation |
 | `list_sponsor_kit_reviews` | List Sponsor kit reviews | Read | false | false | Constellation |
 | `tag_sponsor_kit_reviews` | Choose Sponsor kit reviews | Write | true | true | Constellation |
 | `arrange_sponsor_kit_reviews` | Order Sponsor kit reviews | Write | true | true | Constellation |
