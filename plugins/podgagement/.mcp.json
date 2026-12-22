@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "podgagement": {
+      "type": "http",
+      "url": "https://mcp.podgagement.com"
+    }
+  }
+}
