@@ -32,7 +32,7 @@ As of **December 22, 2026**:
 | Gemini CLI | [Released](https://github.com/Podgagement/podgagement-plugins/releases/tag/v1.0.0), with the topic added |
 | Gemini app and Google Search | On the waitlist |
 | Zapier | Registered as a private integration (`App253913`), uploaded, and set up to log in to Podgagement. Not submitted. It still needs a connected account, an admin with a Podgagement email address, and the live Zaps [below](#zapier). |
-| ChatGPT and Codex | Draft uploaded, and all 11 skills passed OpenAI's checks. Not submitted. It still needs the domain token on the server, then a login, the privacy policy, the video, and the demo account's details. |
+| ChatGPT and Codex | Draft uploaded, all 11 skills passed OpenAI's checks, and the domain is verified. Not submitted. It still needs a connected account, the privacy policy, the video, and the demo account's details. |
 | Muse | Left out on purpose |
 
 ### Left out on purpose
