@@ -71,7 +71,7 @@ After an automatic scan, it's listed as a *Community* connector by default. Anth
 
 1. Connect your GitHub account on claude.ai. It needs permission to push to the repo.
 2. Open https://claude.ai/directory/manage and select **Submit new > Plugin bundle**.
-3. Repository `Podgagement/podgagement-plugins`, plugin path `plugins/podgagement`, branch `main`. Select **Validate**.
+3. Repository `Podgagement/podgagement-plugins`, plugin path `plugins/podgagement`, branch `master`. Select **Validate**.
 4. Check the listing details, then answer the data handling questions from [listing.md](listing.md#data-handling-answers).
 5. Agree to the four statements, then select **Submit for review**.
 6. When a version passes, open it and select **Publish**. It isn't public until you do.

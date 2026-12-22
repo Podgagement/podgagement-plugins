@@ -62,7 +62,7 @@ description: ${JSON.stringify(`${config.description} ${disclosure}`)}
 maintainer: ${config.author.name}
 tier: community
 category: tools
-docs_url: ${config.repository}/tree/main/${PLUGIN}
+docs_url: ${config.repository}/tree/master/${PLUGIN}
 image: ${config.repository.replace('https://github.com/', 'https://raw.githubusercontent.com/')}/${sha}/submissions/assets/banner.png
 requires_hermes: ">=0.21.6"
 readme: true
