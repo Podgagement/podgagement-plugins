@@ -87,11 +87,13 @@ test("Antigravity's description length", () => {
 })
 
 test('icons are square PNGs', () => {
-  for (const file of ['icon.png', 'icon-round.png']) {
-    const png = readFileSync(new URL(`${PLUGIN}/assets/${file}`, ROOT))
+  const icon = file => readFileSync(new URL(`${PLUGIN}/${file}`, ROOT))
+  for (const file of ['assets/icon.png', 'assets/icon-round.png']) {
+    const png = icon(file)
     assert.equal(png.toString('latin1', 1, 4), 'PNG')
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [512, 512])
   }
+  assert.ok(icon('.claude-plugin/icon.png').equals(icon('assets/icon.png')), "Claude's copy of the icon is out of date")
 })
 
 test('the plugin folder has only plain files, and no contact details or secrets', () => {
