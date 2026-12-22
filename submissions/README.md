@@ -32,7 +32,7 @@ As of **December 22, 2026**:
 | Gemini CLI | [Released](https://github.com/Podgagement/podgagement-plugins/releases/tag/v1.0.0), with the topic added |
 | Gemini app and Google Search | On the waitlist |
 | Zapier | Registered as a private integration (`App253913`), uploaded, and set up to log in to Podgagement. Not submitted. It still needs a connected account, an admin with a Podgagement email address, and the live Zaps [below](#zapier). |
-| ChatGPT and Codex | Draft uploaded, the domain is verified, and the demo account is connected. OpenAI scanned the tools and found nothing that blocks submission. It wants to review the three networking tools further, without saying why. The fixes are live. Not submitted. It still needs a rescan, the privacy policy, the video, and the demo account's details. |
+| ChatGPT and Codex | Draft uploaded, the domain is verified, and the demo account is connected. OpenAI's second scan found nothing that blocks submission, but it wants to review the three networking tools further, without saying why. All eight test cases passed in Codex with the demo account. The privacy policy is updated. Not submitted. It still needs the video and the demo account's details. |
 | Muse | Left out on purpose |
 
 ### Left out on purpose
@@ -119,6 +119,8 @@ One submission covers both.
    - If it stays on "Authorization required" after you log in, the draft may have saved old login settings. OpenAI keeps the ones from a draft's first upload, so delete the draft and upload the ZIP again. The domain stays verified.
 7. Open **Review information > Review details**. Add the video link, and the demo account's login and instructions.
 8. Run the five positive and three negative test cases with the demo account.
+   - The demo account has several podcasts, so prompts have to name one.
+   - In Codex, turn off apps (`[features] apps = false`) while testing. Otherwise, it can use the Podgagement app in your own ChatGPT account instead of the demo account.
 9. Choose countries and submit. After approval, publish it.
 
 Reviewers look for explicit `readOnlyHint`, `destructiveHint`, and `openWorldHint` values on every tool, no tools that collect credentials, and no promotion of paid plans.

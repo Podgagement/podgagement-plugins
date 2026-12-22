@@ -39,39 +39,39 @@
     "positive": [
       {
         "description": "Report on how a podcast is doing",
-        "prompt": "How is my podcast doing this month, and what should I do next?",
-        "tools_triggered": "list_podcasts, get_dashboard",
-        "expected_behavior": "Names the podcast, reports the main changes in the last 30 days with their numbers, and suggests one to three next steps based on them. Changes nothing."
+        "prompt": "How is The Audacity to Podcast doing this month, and what should I do next?",
+        "tools_triggered": "list_podcasts, get_stats_overview",
+        "expected_behavior": "Names the podcast, reports its downloads for the last 30 days and the change from the 30 days before, and suggests a few next steps based on the numbers. May also read other stats, reviews, or rankings. Changes nothing."
       },
       {
         "description": "Summarize recent written reviews",
-        "prompt": "What are listeners saying in my latest reviews? Pick one I could read on the show.",
+        "prompt": "What are listeners saying in the latest written reviews of The Audacity to Podcast? Pick one I could read on the show, and tell me who wrote it and where.",
         "tools_triggered": "list_podcasts, list_reviews",
-        "expected_behavior": "Groups recent written reviews by theme, quotes at least one exactly with its author and platform, and recommends one to read aloud with its public link."
+        "expected_behavior": "Summarizes recent written reviews, quotes at least one exactly with its author and platform, and recommends one to read aloud with a link to it. Changes nothing."
       },
       {
         "description": "Show current chart ranks",
-        "prompt": "Which charts is my podcast in right now, and what changed since last week?",
+        "prompt": "List every chart The Audacity to Podcast is in right now, with its rank and the change since last week.",
         "tools_triggered": "list_podcasts, list_ranking_charts",
         "expected_behavior": "Lists charts by platform, country, category, and rank, with the change from seven days ago. Treats a lower number as better."
       },
       {
         "description": "Get a link that asks for reviews",
-        "prompt": "Give me the link to ask listeners for a review, and a 15-second line to say on the show.",
+        "prompt": "Look up the landing pages for The Audacity to Podcast in my Podgagement account. Give me the link that asks listeners for a review, and a 15-second line to say on the show that asks for an honest one.",
         "tools_triggered": "list_podcasts, get_landing_pages",
         "expected_behavior": "Returns the podcast's LovethePodcast.com address and a short script that asks for an honest review."
       },
       {
         "description": "Tag a review after confirming",
-        "prompt": "Find my newest five-star review with text and tag it to share on social media.",
+        "prompt": "Show me the newest five-star review with text for The Audacity to Podcast. If I say yes, tag it to share on social media.",
         "tools_triggered": "list_podcasts, list_reviews, set_review_tags",
-        "expected_behavior": "Shows the review and asks before changing it. After a yes, adds the social tag, keeps the review's other tags, and confirms the result."
+        "expected_behavior": "Shows the review and waits. After a yes, adds the social tag, keeps the review's other tags, and confirms the result. The app may also ask for approval before the change."
       }
     ],
     "negative": [
       {
         "description": "Posting a reply on another platform",
-        "prompt": "Reply to my latest one-star review on Apple Podcasts.",
+        "prompt": "Reply to the latest one-star review of The Audacity to Podcast on Apple Podcasts.",
         "expected_behavior": "Explains that Podgagement can't post replies on Apple Podcasts, and offers to draft something the host can use elsewhere."
       },
       {
