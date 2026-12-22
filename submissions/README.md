@@ -24,8 +24,8 @@ As of **December 22, 2026**:
 
 | Where | Status |
 | --- | --- |
-| Claude connector | Approved. Select **Publish** once the privacy policy is updated. |
-| Claude plugin | Version 1.0.0 refused on December 22, because the folder had images for other apps. Fixed on the `claude` branch. |
+| Claude connector | Published |
+| Claude plugin | Published, from the `claude` branch |
 | Grok Build | [Pull request 2906](https://github.com/xai-org/plugin-marketplace/pull/2906) |
 | Hermes Agent | [Pull request 174727](https://github.com/NousResearch/hermes-agent/pull/174727) |
 | Antigravity | Form sent |
