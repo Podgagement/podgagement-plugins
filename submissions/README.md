@@ -18,6 +18,22 @@ Copy to paste is in [listing.md](listing.md), and every tool's category is in [t
 | [Muse](#muse) | Server address | Muse platform with a verified business | After the demo account |
 | [Zapier](#zapier) | The `zapier` folder | Zapier, with a Podgagement email address | After registering and connecting it |
 
+### Where each one stands
+
+As of **December 22, 2026**:
+
+| Where | Status |
+| --- | --- |
+| Claude connector | Approved. Select **Publish** once the privacy policy is updated. |
+| Claude plugin | Saved as a draft. Only the contact email and the four statements are left. |
+| Grok Build | [Pull request 2906](https://github.com/xai-org/plugin-marketplace/pull/2906) |
+| Hermes Agent | [Pull request 174727](https://github.com/NousResearch/hermes-agent/pull/174727) |
+| Antigravity | Form sent |
+| Gemini CLI | [Released](https://github.com/Podgagement/podgagement-plugins/releases/tag/v1.0.0), with the topic added |
+| Gemini app and Google Search | On the waitlist |
+| Zapier | Platform agreement accepted. Not registered yet. |
+| ChatGPT and Codex, Muse | Not started. Both need the demo account. |
+
 ### Left out on purpose
 
 The plugin's license lets people use it for free but not sell it, so it isn't open source. Two directories need open source:
@@ -31,7 +47,9 @@ Several directories need the same things. The server is ready: it sends `readOnl
 
 1. **Make a demo account** for reviewers, with sample reviews, messages, sponsor inquiries, rankings, and stats, on a plan that includes everything. It must log in with only an email and password: no emailed codes, login links, or two-factor login. Keep it working for as long as you're listed, and never put real listeners' messages in it. Give its password only in each company's private form, never in this repo.
 2. **Offer fewer tools to Google.** It flags servers with dozens of tools, and Podgagement's AI server has 128. You can switch tools off one by one in Google's console, or give Google a shorter list from the server.
-3. **Record a short video** for OpenAI that shows the five test cases in `plugin.config.json` working. Put it at a link reviewers can open.
+3. **Update the privacy policy.** It has to describe everything the plugin handles, including listener messages, voicemails, and sponsor inquiries. Claude asks you to confirm that it does.
+4. **Stop tool descriptions from naming other tools.** 53 of the server's 128 descriptions do. Google's policy doesn't allow it, and Claude asks you to confirm there are no instructions about other tools.
+5. **Record a short video** for OpenAI that shows the five test cases in `plugin.config.json` working. Put it at a link reviewers can open.
 
 Then make the files: `npm run package` writes them to `dist/`. Run it again after every push, because the Hermes and Grok Build entries name an exact commit.
 
@@ -58,7 +76,7 @@ Claude's directory covers the web, desktop, and phone apps, Cowork, and Claude C
 1. In Claude, go to **Settings > Connectors > Add custom connector**, add `https://mcp.podgagement.com`, and try every tool you can. The form asks you to confirm that you tested them all.
 2. Open https://claude.ai/directory/manage and select **Submit new > MCP connector**.
 3. **Connection:** paste `https://mcp.podgagement.com`.
-4. **Tools:** Claude reads them from the server. Fix any it flags.
+4. **Tools:** Claude reads them from the server. Fix any it flags. It sees all 128 only if you share every podcast when you connect. Otherwise, the 21 tools for team and account settings are missing.
 5. **Listing:** paste the name, sentence, description, links, and icon from [listing.md](listing.md). Choose one to five categories. The page address can't be changed later; use `podgagement`.
 6. **Use cases:** reports, reviews, rankings, and listener feedback. People need a Podgagement account. It reads and writes.
 7. **Company**, then **Authentication:** sign-in is required, with OAuth.
