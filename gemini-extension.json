@@ -1,0 +1,12 @@
+{
+  "name": "podgagement",
+  "version": "1.0.0",
+  "description": "See how your podcast is doing and what to do next, with your Podgagement reviews, downloads, chart and search rankings, and listener feedback.",
+  "mcpServers": {
+    "podgagement": {
+      "type": "http",
+      "url": "https://mcp.podgagement.com"
+    }
+  },
+  "contextFileName": "gemini/GEMINI.md"
+}

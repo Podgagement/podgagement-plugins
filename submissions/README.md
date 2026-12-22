@@ -162,7 +162,9 @@ Gemini CLI remains for Google's business plans and API keys. There's no form. It
 
 1. Run `npm run package`.
 2. Make a GitHub release named `v1.0.0` in this repo, and attach **only** `dist/podgagement-gemini-cli.tar.gz`. Gemini CLI uses a release's single file, so don't attach others.
-3. Add the topic `gemini-cli-extension` to the repo. This is what puts it in the public gallery.
+3. Add the topic `gemini-cli-extension` to the repo, from the **Podgagement** GitHub account. This is what puts it in the public gallery.
+
+The gallery finds extensions by searching GitHub for `gemini-extension.json`, so `npm run build` keeps a copy at the top of this repo. If Podgagement isn't listed after two days, [search for the file](https://github.com/search?q=repo%3APodgagement%2Fpodgagement-plugins+gemini-extension.json&type=code) while logged in to GitHub, which makes GitHub index it.
 
 Source: [releasing extensions](https://geminicli.com/docs/extensions/releasing/)
 

@@ -82,6 +82,8 @@ export const geminiExtension = {
 
 /** Generated files that are committed, by path from the repo root. */
 export const manifests = {
+  // Gemini CLI's gallery finds extensions by searching GitHub for this file. The release has its own copy.
+  'gemini-extension.json': { ...geminiExtension, contextFileName: 'gemini/GEMINI.md' },
   [`${PLUGIN}/plugin.json`]: agentPlugin(),
   [`${PLUGIN}/mcp.json`]: agentMcp(),
   [`${PLUGIN}/.claude-plugin/plugin.json`]: {
