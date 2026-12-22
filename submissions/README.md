@@ -32,7 +32,7 @@ As of **December 22, 2026**:
 | Gemini CLI | [Released](https://github.com/Podgagement/podgagement-plugins/releases/tag/v1.0.0), with the topic added |
 | Gemini app and Google Search | On the waitlist |
 | Zapier | Registered as a private integration (`App253913`), uploaded, and set up to log in to Podgagement. Not submitted. It still needs a connected account, an admin with a Podgagement email address, and the live Zaps [below](#zapier). |
-| ChatGPT and Codex | Draft uploaded, all 11 skills passed OpenAI's checks, and the domain is verified. Not submitted. It still needs a connected account, the privacy policy, the video, and the demo account's details. |
+| ChatGPT and Codex | Draft uploaded, the domain is verified, and the demo account is connected. OpenAI scanned the tools and found nothing that blocks submission, but flagged the server instructions and five tools. Not submitted. It still needs the privacy policy, the video, and the demo account's details. |
 | Muse | Left out on purpose |
 
 ### Left out on purpose
@@ -114,6 +114,7 @@ One submission covers both.
 4. Choose your verified developer identity. The description, links, icons, prompts, test cases, and release notes fill in from the ZIP.
 5. Prove you own the domain with the token it gives you ([how](#proving-you-own-the-domain)). Do this before the next step.
 6. Select **Connect**, and log in to Podgagement with the demo account, so OpenAI can read the tools.
+   - If it stays on "Authorization required" after you log in, the draft may have saved old login settings. OpenAI keeps the ones from a draft's first upload, so delete the draft and upload the ZIP again. The domain stays verified.
 7. Open **Review information > Review details**. Add the video link, and the demo account's login and instructions.
 8. Run the five positive and three negative test cases with the demo account.
 9. Choose countries and submit. After approval, publish it.

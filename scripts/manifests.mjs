@@ -67,8 +67,9 @@ export const openaiMcp = agentMcp({
         type: 'oauth',
         authorizationUrl: mcp.authorizationUrl,
         tokenUrl: mcp.tokenUrl,
-        registrationUrl: mcp.registrationUrl,
-        client: { mode: 'dcr' },
+        // Not `dcr`: OpenAI's plugin portal stayed on "Authorization required" with it.
+        // OpenAI keeps the first upload's setting, so changing this needs a new draft.
+        client: { mode: 'cimd' },
       },
     },
   },
