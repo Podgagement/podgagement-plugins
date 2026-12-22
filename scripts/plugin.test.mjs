@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
-import { PLUGIN, ROOT, config, manifests, openaiMcp, openaiPlugin } from './manifests.mjs'
+import { CLAUDE_FILES, PLUGIN, ROOT, config, manifests, openaiMcp, openaiPlugin } from './manifests.mjs'
 
 const read = path => readFileSync(new URL(path, ROOT), 'utf8')
 const { tools } = JSON.parse(read('spec/tools.json'))
@@ -94,6 +94,18 @@ test('icons are square PNGs', () => {
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [512, 512])
   }
   assert.ok(icon('.claude-plugin/icon.png').equals(icon('assets/icon.png')), "Claude's copy of the icon is out of date")
+})
+
+test("Claude's files have one image, the icon, and never name it", () => {
+  const files = readdirSync(new URL(PLUGIN, ROOT), { withFileTypes: true, recursive: true })
+    .filter(entry => entry.isFile() && entry.name !== '.DS_Store')
+    .map(entry => `${entry.parentPath}/${entry.name}`.split(`${PLUGIN}/`)[1])
+    .filter(file => CLAUDE_FILES.includes(file.split('/')[0]))
+  const isImage = file => /\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf)$/i.test(file)
+  assert.deepEqual(files.filter(isImage), ['.claude-plugin/icon.png'])
+  for (const file of files.filter(file => !isImage(file))) {
+    assert.doesNotMatch(read(`${PLUGIN}/${file}`), /\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf)\b|\bicons?\b/i, file)
+  }
 })
 
 test('the plugin folder has only plain files, and no contact details or secrets', () => {

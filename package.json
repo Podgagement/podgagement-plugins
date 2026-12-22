@@ -9,6 +9,7 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check && node --test 'scripts/*.test.mjs'",
     "package": "node scripts/package.mjs",
+    "claude": "node scripts/claude-branch.mjs --push",
     "spec": "node scripts/update-spec.mjs",
     "spec:check": "node scripts/update-spec.mjs --check"
   }

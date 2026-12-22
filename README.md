@@ -43,11 +43,12 @@ You need Node.js 22 or later. Names, descriptions, the version, and addresses li
 npm run build       # write every app's manifest from plugin.config.json
 npm run check       # check manifests, skills, and every tool name and input
 npm run package     # make the files to submit, in dist/
+npm run claude      # update the branch Claude's directory follows
 npm run spec        # update the saved tool list after Podgagement's API changes
 cd zapier && npm install && npm test
 ```
 
-To release a change, raise `version` in `plugin.config.json`, run `npm run build` and `npm run check`, and push.
+To release a change, raise `version` in `plugin.config.json`, run `npm run build` and `npm run check`, push, and then run `npm run claude`.
 
 Found a problem? [Open an issue](https://github.com/Podgagement/podgagement-plugins/issues). For help with your account, [contact Podgagement](https://podgagement.com/contact/).
 

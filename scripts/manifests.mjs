@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs'
 
 export const ROOT = new URL('../', import.meta.url)
 export const PLUGIN = 'plugins/podgagement'
+/** What Claude reads from the plugin's folder. Only these go on the `claude` branch. */
+export const CLAUDE_FILES = ['.claude-plugin', '.mcp.json', 'LICENSE', 'README.md', 'skills']
 export const config = JSON.parse(readFileSync(new URL('plugin.config.json', ROOT), 'utf8'))
 
 const { name, version, description, author, homepage, repository, keywords, urls, mcp } = config

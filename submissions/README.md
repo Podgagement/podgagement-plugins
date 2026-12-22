@@ -25,7 +25,7 @@ As of **December 22, 2026**:
 | Where | Status |
 | --- | --- |
 | Claude connector | Approved. Select **Publish** once the privacy policy is updated. |
-| Claude plugin | Saved as a draft. Only the contact email and the four statements are left. |
+| Claude plugin | Version 1.0.0 refused on December 22, because the folder had images for other apps. Fixed on the `claude` branch. |
 | Grok Build | [Pull request 2906](https://github.com/xai-org/plugin-marketplace/pull/2906) |
 | Hermes Agent | [Pull request 174727](https://github.com/NousResearch/hermes-agent/pull/174727) |
 | Antigravity | Form sent |
@@ -89,10 +89,12 @@ After an automatic scan, it's listed as a *Community* connector by default. Anth
 
 1. Connect your GitHub account on claude.ai. It needs permission to push to the repo.
 2. Open https://claude.ai/directory/manage and select **Submit new > Plugin bundle**.
-3. Repository `Podgagement/podgagement-plugins`, plugin path `plugins/podgagement`, branch `master`. Select **Validate**.
+3. Repository `Podgagement/podgagement-plugins`, plugin path `plugins/podgagement`, branch **`claude`**. Select **Validate**.
 4. Check the listing details, then answer the data handling questions from [listing.md](listing.md#data-handling-answers).
 5. Agree to the four statements, then select **Submit for review**.
 6. When a version passes, open it and select **Publish**. It isn't public until you do.
+
+**Why its own branch:** Claude refuses a new plugin that has any image besides its icon, or text that names an image file. Other apps need those, so `npm run claude` copies only Claude's files to the `claude` branch. Run it after each push that changes the plugin. If a submission follows another branch, change **Tracked branch or tag** on its **Settings** tab.
 
 **Check it yourself first:** `claude plugin validate plugins/podgagement --profile directory --strict`
 
