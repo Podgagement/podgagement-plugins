@@ -50,7 +50,13 @@ Several directories need the same things. The server is ready: it sends `readOnl
 1. **Make a demo account** for reviewers, with sample reviews, messages, sponsor inquiries, rankings, and stats, on a plan that includes everything. It must log in with only an email and password: no emailed codes, login links, or two-factor login. Keep it working for as long as you're listed, and never put real listeners' messages in it. Give its password only in each company's private form, never in this repo.
 2. **Offer fewer tools to Google.** It flags servers with dozens of tools, and Podgagement's AI server has 128. You can switch tools off one by one in Google's console, or give Google a shorter list from the server.
 3. **Update the privacy policy.** It has to describe everything the plugin handles, including listener messages, voicemails, and sponsor inquiries. Claude asks you to confirm that it does.
-4. **Stop tool descriptions from naming other tools.** 53 of the server's 128 descriptions do. Google's policy doesn't allow it, and Claude asks you to confirm there are no instructions about other tools.
+4. **Fix what OpenAI flagged on the server**, on December 22, 2026. These are changes to the Podgagement app, not this repo:
+   - **Server instructions:** the AI server sends the REST API's introduction, which tells the AI app to send an API key and lists HTTP errors and headers. Give the AI server its own short text: what Podgagement does, that people log in with their Podgagement account, and that most tools need a podcast's ID.
+   - **`update_account_settings`:** set `openWorldHint` to true. The affiliate slug changes links on public pages and widgets.
+   - **`add_search_term`:** set `openWorldHint` to true. It starts collecting results from Apple Podcasts and Spotify.
+   - **`get_networking_summary`, `list_networking_podcasts`, and `get_networking_radar`:** OpenAI gave no reason, and their labels are right. Say in each description that it reads records Podgagement already collected and doesn't contact Apple.
+
+   After the app is deployed, select **Rescan** in OpenAI's portal, and add the two tools to `OPEN_WORLD` in `scripts/tool-sheet.mjs`.
 5. **Record a short video** for OpenAI that shows the five test cases in `plugin.config.json` working. Put it at a link reviewers can open.
 
 Then make the files: `npm run package` writes them to `dist/`. Run it again after every push, because the Hermes and Grok Build entries name an exact commit.
