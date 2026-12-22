@@ -10,7 +10,7 @@ Copy to paste is in [listing.md](listing.md), and every tool's category is in [t
 | --- | --- | --- | --- |
 | [Claude](#claude) | Connector address, then the plugin's GitHub folder | Paid Claude plan | Yes |
 | [ChatGPT and Codex](#chatgpt-and-codex) | ZIP file | OpenAI Platform with a verified identity | After the demo account and video |
-| [Grok Build](#grok-build) | Pull request | GitHub | Yes; better from a Podgagement GitHub organization |
+| [Grok Build](#grok-build) | Pull request | GitHub | Yes |
 | [Hermes Agent](#hermes-agent) | Pull request | GitHub | Yes |
 | [Gemini app and Google Search](#gemini-app-and-google-search) | Server address | Google Connected Console, by application | Apply now; submit once approved |
 | [Antigravity](#antigravity) | Form | Google | Yes |
@@ -32,7 +32,6 @@ Several directories need the same things. The server is ready: it sends `readOnl
 1. **Make a demo account** for reviewers, with sample reviews, messages, sponsor inquiries, rankings, and stats, on a plan that includes everything. It must log in with only an email and password: no emailed codes, login links, or two-factor login. Keep it working for as long as you're listed, and never put real listeners' messages in it. Give its password only in each company's private form, never in this repo.
 2. **Offer fewer tools to Google.** It flags servers with dozens of tools, and Podgagement's AI server has 128. You can switch tools off one by one in Google's console, or give Google a shorter list from the server.
 3. **Record a short video** for OpenAI that shows the five test cases in `plugin.config.json` working. Put it at a link reviewers can open.
-4. **Consider a Podgagement GitHub organization.** xAI questions brand plugins that come from a personal account. If you move the repo, update `repository` in `plugin.config.json`, the install commands in both READMEs, and the links in `listing.md`, before you submit anywhere.
 
 Then make the files: `npm run package` writes them to `dist/`. Run it again after every push, because the Hermes and Grok Build entries name an exact commit.
 
@@ -72,7 +71,7 @@ After an automatic scan, it's listed as a *Community* connector by default. Anth
 
 1. Connect your GitHub account on claude.ai. It needs permission to push to the repo.
 2. Open https://claude.ai/directory/manage and select **Submit new > Plugin bundle**.
-3. Repository `theDanielJLewis/podgagement-plugins`, plugin path `plugins/podgagement`, branch `main`. Select **Validate**.
+3. Repository `Podgagement/podgagement-plugins`, plugin path `plugins/podgagement`, branch `main`. Select **Validate**.
 4. Check the listing details, then answer the data handling questions from [listing.md](listing.md#data-handling-answers).
 5. Agree to the four statements, then select **Submit for review**.
 6. When a version passes, open it and select **Publish**. It isn't public until you do.
@@ -112,7 +111,7 @@ Grok Build is xAI's coding tool. It has its own list on GitHub.
 3. Run `python3 scripts/generate-plugin-index.py`, then `python3 scripts/validate-catalog.py`.
 4. Open a pull request and fill in its template.
 
-The review checks that the source belongs to the brand. If the repo is still under a personal account, say in the pull request that you own Podgagement, and link to this repo from podgagement.com.
+The review checks that the source belongs to the brand. Open the pull request from the **Podgagement** GitHub account, and link to this repo from podgagement.com.
 
 Source: [contributing guide](https://github.com/xai-org/plugin-marketplace/blob/main/CONTRIBUTING.md)
 
@@ -120,7 +119,7 @@ Source: [contributing guide](https://github.com/xai-org/plugin-marketplace/blob/
 
 1. Fork https://github.com/NousResearch/hermes-agent.
 2. Run `npm run package`, then copy `dist/hermes-podgagement.yaml` to `plugin-catalog/podgagement.yaml`.
-3. Open a pull request with only that file. It has to come from the owner of the plugin's repo, which you are.
+3. Open a pull request with only that file. It has to come from the owner of the plugin's repo, so use the **Podgagement** GitHub account for the fork and the pull request.
 
 For later versions, send a pull request that changes `sha` and `version`.
 

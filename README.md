@@ -14,16 +14,16 @@ None of these are in the official directories yet. These steps work today.
 | --- | --- |
 | **ChatGPT** | On the web, turn on developer mode in Settings, select **Create app**, then use `https://mcp.podgagement.com` |
 | **Claude** (web, desktop, phone) | Settings > Connectors > Add custom connector, then `https://mcp.podgagement.com` |
-| **Claude Code** | `/plugin install podgagement --marketplace theDanielJLewis/podgagement-plugins` |
-| **Codex** | `codex plugin marketplace add theDanielJLewis/podgagement-plugins`, then `codex plugin add podgagement@podgagement` |
+| **Claude Code** | `/plugin install podgagement --marketplace Podgagement/podgagement-plugins` |
+| **Codex** | `codex plugin marketplace add Podgagement/podgagement-plugins`, then `codex plugin add podgagement@podgagement` |
 | **Gemini** | Settings > Connected Apps > Custom apps, then `https://mcp.podgagement.com`. In the US, for personal accounts in English. |
 | **Antigravity** | Download this repo, then `agy plugin install ./plugins/podgagement` |
 | **Gemini CLI** | `gemini mcp add --transport http podgagement https://mcp.podgagement.com`, then `/mcp auth podgagement` |
 | **Grok** | [grok.com/connectors](https://grok.com/connectors) > New Connector > Custom, then `https://mcp.podgagement.com` |
 | **Grok Build** | Download this repo, then `grok plugin install ./plugins/podgagement --trust` |
-| **Hermes Agent** | `hermes plugins install theDanielJLewis/podgagement-plugins/plugins/podgagement` |
+| **Hermes Agent** | `hermes plugins install Podgagement/podgagement-plugins/plugins/podgagement` |
 | **OpenClaw** | Download this repo, then `openclaw plugins install ./plugins/podgagement` |
-| **VS Code** (GitHub Copilot) | [Install in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3DtheDanielJLewis%252Fpodgagement-plugins%26plugin%3Dpodgagement) |
+| **VS Code** (GitHub Copilot) | [Install in VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3DPodgagement%252Fpodgagement-plugins%26plugin%3Dpodgagement) |
 | **Muse** | Not possible until Meta lists Podgagement. Muse has no documented way to add your own connector. |
 | **Any other app that supports MCP** | Add the address `https://mcp.podgagement.com` |
 
@@ -49,7 +49,7 @@ cd zapier && npm install && npm test
 
 To release a change, raise `version` in `plugin.config.json`, run `npm run build` and `npm run check`, and push.
 
-Found a problem? [Open an issue](https://github.com/theDanielJLewis/podgagement-plugins/issues). For help with your account, [contact Podgagement](https://podgagement.com/contact/).
+Found a problem? [Open an issue](https://github.com/Podgagement/podgagement-plugins/issues). For help with your account, [contact Podgagement](https://podgagement.com/contact/).
 
 ## License
 

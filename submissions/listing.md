@@ -16,7 +16,7 @@ Paste these into the submission forms. Names, descriptions, and links in the plu
 | Server address | https://mcp.podgagement.com |
 | Sign-in | OAuth 2.1 with PKCE. Apps register themselves (Dynamic Client Registration) or use a Client ID Metadata Document. |
 | Permissions (scopes) | `mcp:read` to read, `mcp:write` to make changes. People can always choose read only. |
-| Repository | https://github.com/theDanielJLewis/podgagement-plugins |
+| Repository | https://github.com/Podgagement/podgagement-plugins |
 | Plugin folder | `plugins/podgagement` |
 
 ## Descriptions
@@ -86,7 +86,7 @@ The icon has its own dark background, so the same file works in light and dark t
 | [`icon.png`](../plugins/podgagement/assets/icon.png) | 512×512 square, inside the plugin. ChatGPT, Codex, and Grok Build read it from there. |
 | [`icon-round.png`](../plugins/podgagement/assets/icon-round.png) | 512×512 round, inside the plugin. Antigravity reads it from there. |
 
-If you make a Podgagement GitHub organization, use `icon-1024.png` as its picture. That way the owner's picture matches wherever GitHub shows it.
+Use `icon-1024.png` as the Podgagement GitHub account's picture, so the owner's picture matches wherever GitHub shows it.
 
 ## Data handling answers
 

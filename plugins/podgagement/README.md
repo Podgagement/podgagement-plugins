@@ -20,17 +20,17 @@ A Podgagement account with at least one podcast. Charts, search rankings, listen
 In Claude Code:
 
 ```
-/plugin install podgagement --marketplace theDanielJLewis/podgagement-plugins
+/plugin install podgagement --marketplace Podgagement/podgagement-plugins
 ```
 
 In Codex:
 
 ```
-codex plugin marketplace add theDanielJLewis/podgagement-plugins
+codex plugin marketplace add Podgagement/podgagement-plugins
 codex plugin add podgagement@podgagement
 ```
 
-For other apps, see the [setup guide](https://github.com/theDanielJLewis/podgagement-plugins#readme).
+For other apps, see the [setup guide](https://github.com/Podgagement/podgagement-plugins#readme).
 
 ## Connect
 
