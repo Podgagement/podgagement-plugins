@@ -9,14 +9,14 @@ Copy to paste is in [listing.md](listing.md), and every tool's category is in [t
 | Where | What you submit | Account you need | Ready? |
 | --- | --- | --- | --- |
 | [Claude](#claude) | Connector address, then the plugin's GitHub folder | Paid Claude plan | Yes |
-| [ChatGPT and Codex](#chatgpt-and-codex) | ZIP file | OpenAI Platform with a verified identity | After the demo account and video |
+| [ChatGPT and Codex](#chatgpt-and-codex) | ZIP file | OpenAI Platform with a verified identity | After the domain token, privacy policy, and video |
 | [Grok Build](#grok-build) | Pull request | GitHub | Yes |
 | [Hermes Agent](#hermes-agent) | Pull request | GitHub | Yes |
 | [Gemini app and Google Search](#gemini-app-and-google-search) | Server address | Google Connected Console, by application | Apply now; submit once approved |
 | [Antigravity](#antigravity) | Form | Google | Yes |
 | [Gemini CLI](#gemini-cli) | GitHub release and topic | GitHub | Yes |
-| [Muse](#muse) | Server address | Muse platform with a verified business | After the demo account |
-| [Zapier](#zapier) | The `zapier` folder | Zapier, with a Podgagement email address | After registering and connecting it |
+| [Muse](#muse) | Server address | Muse platform with a verified business | Left out on purpose |
+| [Zapier](#zapier) | The `zapier` folder | Zapier, with a Podgagement email address | After live Zaps from three people |
 
 ### Where each one stands
 
@@ -31,15 +31,17 @@ As of **December 22, 2026**:
 | Antigravity | Form sent |
 | Gemini CLI | [Released](https://github.com/Podgagement/podgagement-plugins/releases/tag/v1.0.0), with the topic added |
 | Gemini app and Google Search | On the waitlist |
-| Zapier | Platform agreement accepted. Not registered yet. |
-| ChatGPT and Codex, Muse | Not started. Both need the demo account. |
+| Zapier | Registered as a private integration (`App253913`), uploaded, and set up to log in to Podgagement. Not submitted. It still needs a connected account, an admin with a Podgagement email address, and the live Zaps [below](#zapier). |
+| ChatGPT and Codex | Draft uploaded, and all 11 skills passed OpenAI's checks. Not submitted. It still needs the domain token on the server, then a login, the privacy policy, the video, and the demo account's details. |
+| Muse | Left out on purpose |
 
 ### Left out on purpose
 
-The plugin's license lets people use it for free but not sell it, so it isn't open source. Two directories need open source:
+The plugin's license lets people use it for free but not sell it, so it isn't open source. Two directories need open source, and one has terms we didn't accept:
 
 - **Grok Bot and Cursor:** xAI's marketplace accepts only open source plugins. People can still add Podgagement in Grok as a custom connector with `https://mcp.podgagement.com`.
 - **OpenClaw (ClawHub):** ClawHub releases every skill under MIT-0, which lets anyone sell it. People can still install the plugin from this repo.
+- **Muse:** Daniel declined Meta's [Connector Terms](https://platform.muse.ai/terms) on December 22, 2026. The steps [below](#muse) are here in case that changes.
 
 ## Do these first
 
@@ -110,8 +112,8 @@ One submission covers both.
 2. Run `npm run package`.
 3. Open https://platform.openai.com/plugins and select **Upload new or existing plugin**. Upload `dist/podgagement-chatgpt-1.0.0.zip`.
 4. Choose your verified developer identity. The description, links, icons, prompts, test cases, and release notes fill in from the ZIP.
-5. Prove you own the domain with the token it gives you ([how](#proving-you-own-the-domain)).
-6. Log in to Podgagement when asked, so OpenAI can read the tools.
+5. Prove you own the domain with the token it gives you ([how](#proving-you-own-the-domain)). Do this before the next step.
+6. Select **Connect**, and log in to Podgagement with the demo account, so OpenAI can read the tools.
 7. Open **Review information > Review details**. Add the video link, and the demo account's login and instructions.
 8. Run the five positive and three negative test cases with the demo account.
 9. Choose countries and submit. After approval, publish it.

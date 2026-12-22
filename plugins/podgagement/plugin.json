@@ -25,7 +25,7 @@
         "shortDescription": "Podcast reviews, charts, stats",
         "longDescription": "Podgagement brings your podcast's ratings, reviews, downloads, chart rankings, search rankings, and listener messages together. Connect your account and ask about it in plain words.\n\nWhat you can do:\n- Get a weekly or monthly report on one podcast or a whole network.\n- Read and summarize reviews from every platform and country, and pick ones to read on the show.\n- See which charts your podcast is in, what moved, and its best ranks.\n- Find search terms worth targeting in Apple Podcasts and Spotify.\n- See how each new episode launched, where listeners are, and which apps they use.\n- Go through listener messages and voicemails, and plan a mailbag segment.\n- Get links and wording that ask listeners to follow or review.\n- Make website widgets, sponsor links, and media kits.\n\nYou need a Podgagement account. When you connect, you choose which podcasts to share and whether the connection can only read or can also make changes. Some features depend on your Podgagement plan.",
         "developerName": "Podgagement",
-        "category": "Productivity",
+        "category": "Data & Analytics",
         "capabilities": [
           "Read podcast data",
           "Update podcast settings"

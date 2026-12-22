@@ -12,7 +12,7 @@
   "marketplace": "podgagement",
   "keywords": ["podgagement", "podcast", "podcast reviews", "podcast analytics", "podcast charts", "podcast seo"],
   "domains": ["podgagement.com", "lovethepodcast.com", "followthepodcast.com", "podcastfeedback.com", "sponsorthepodcast.com"],
-  "category": "Productivity",
+  "category": "Data & Analytics",
   "capabilities": ["Read podcast data", "Update podcast settings"],
   "brandColor": "#F2490C",
   "brandColorDark": "#F9631F",
